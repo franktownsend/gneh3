@@ -1,0 +1,42 @@
+# Copyright (c) 2026 PHRANK INDUSTRIES. Noncommercial use only: see LICENSE.md.
+[package]
+name = "gneh3"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A color e-paper dashboard for the Raspberry Pi. Terminal looks, no subscriptions."
+license-file = "LICENSE.md"
+# Updates from the dashboard come from this repository's releases (see src/update.rs).
+repository = "https://github.com/franktownsend/gneh3"
+publish = false
+
+[dependencies]
+base64 = "0.23"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+env_logger = { version = "0.11", default-features = false }
+getrandom = "0.4"
+hmac = "0.13"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp"] }
+libc = "0.2"
+log = "0.4"
+pbkdf2 = "0.13"
+rhai = { version = "1", features = ["serde", "no_custom_syntax"] }
+# Already here for HTTPS; used directly to check the Ed25519 signature on updates.
+ring = { version = "0.17", default-features = false }
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.11"
+skrifa = "0.50"
+tiny_http = "0.12"
+# ring builds for the Pi with zig; ureq's default TLS backend wants cmake.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rppal = "0.22"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

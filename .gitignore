@@ -1,0 +1,25 @@
+# Your own settings, saved state and secrets (created when you run it on a PC)
+/data/
+auth.json
+secrets.json
+*.key
+*.pk8
+.env
+
+# The first version's settings file, which holds your city
+eink/settings.txt
+gneh3/settings.txt
+eink-settings.txt
+
+# Generated
+preview*.png
+/target/
+/dist/
+
+# Editor and OS clutter
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+*.swp

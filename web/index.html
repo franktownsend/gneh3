@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Copyright (c) 2026 PHRANK INDUSTRIES. Noncommercial use only: see LICENSE.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Crect x='5' y='8' width='6' height='6' rx='1.5' fill='%23f4d03f'/%3E%3Crect x='13' y='8' width='6' height='6' rx='1.5' fill='%23e5534b'/%3E%3Crect x='21' y='8' width='6' height='6' rx='1.5' fill='%234c6ef5'/%3E%3Crect x='5' y='17' width='6' height='6' rx='1.5' fill='%2337b26c'/%3E%3Crect x='13' y='17' width='6' height='6' rx='1.5' fill='%23f3f1ea'/%3E%3Crect x='21' y='17' width='6' height='6' rx='1.5' fill='%23565b64'/%3E%3C/svg%3E">
+<title>gneh3</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="gneh3">
+    <span class="inks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="wordmark">gneh3</span>
+  </a>
+  <p id="status" class="status" role="status"><span class="dot"></span><span id="status-text">Connecting</span></p>
+  <div class="top-actions">
+    <button id="revert" class="btn ghost" type="button" disabled>Undo</button>
+    <button id="save" class="btn primary" type="button" disabled><span>Save</span><kbd>Ctrl S</kbd></button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="stage-col" aria-label="Screen">
+    <div class="stage-head">
+      <nav id="tabs" class="tabs" role="tablist" aria-label="Screens"></nav>
+      <div class="seg" id="view" role="group" aria-label="View">
+        <button type="button" data-view="preview">Preview</button>
+        <button type="button" data-view="layout">Layout</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <img id="glow" class="glow" alt="" aria-hidden="true">
+      <div class="device" id="device">
+        <div class="screen" id="screen">
+          <img id="preview-img" alt="Preview of this screen">
+          <div class="scan" aria-hidden="true"></div>
+          <div id="layout" class="layout"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-bar">
+      <label class="switch"><input type="checkbox" id="live"><span class="track"></span><span>Live data</span></label>
+      <span id="preview-note" class="note" aria-live="polite"></span>
+      <button id="preview-btn" class="btn icon-btn" type="button" title="Refresh preview" aria-label="Refresh preview"></button>
+      <button id="show-btn" class="btn cta" type="button"></button>
+    </div>
+    <ul id="problems" class="problems" aria-live="polite"></ul>
+  </section>
+
+  <aside id="inspector" class="inspector" aria-label="Settings"></aside>
+</main>
+
+<div id="templates" class="popover" popover>
+  <p class="bracket"><span>New screen</span></p>
+  <div id="template-list" class="template-list"></div>
+</div>
+
+<dialog id="confirm" class="dialog">
+  <form method="dialog">
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn danger solid" id="confirm-ok" value="ok">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>
