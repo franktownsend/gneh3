@@ -86,7 +86,7 @@ that root, spelled with a plain 3.
 | Waveshare 7.3" e-Paper HAT **(F)** | 800 × 480, 7 colors. Pick it in the dashboard. |
 | Power | A normal USB supply. A full refresh takes about 30 seconds. |
 | A frame | Optional, but a wooden one makes it look like it belongs on the wall. |
-| A Linux PC, or Windows with WSL | To build the program. Building on the Pi itself isn't worth the wait. |
+| A Linux PC, or Windows with WSL | Only to build the program yourself. Building on the Pi itself isn't worth the wait. |
 
 Leave the HAT's interface switch on **4-line SPI** (0).
 
@@ -122,7 +122,11 @@ assumes 800 × 480. That's most of the work for any screen that's a different si
 
 ## Build It (on Your PC)
 
-The Pi gets a ready-made binary; your PC makes it. On Linux or in WSL (Ubuntu), one time:
+The Pi gets a ready-made binary. The easy way: download `gneh3-aarch64` and `gneh3-armv7`
+from the [latest release](https://github.com/franktownsend/gneh3/releases/latest) into a
+`dist` folder next to `install.sh`, and skip to [Install It](#install-it).
+
+To build it yourself instead, on Linux or in WSL (Ubuntu), one time:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh      # Rust
@@ -170,13 +174,15 @@ screen settings. If there's a newer release you get its notes and an **Install**
 The dashboard goes away for a few seconds and comes back as the new version. The screen
 keeps its picture the whole time. **Switch back** returns to the previous version.
 
-It's built so nobody but you can put code on the Pi:
+It's built so only whoever holds the release key can put code on the Pi, and only when you
+press Install. A Pi built from this repo as it is trusts my key and takes releases from this
+repo. To trust only yourself, make your own key (see the end of this section).
 
-- **Releases are signed on your PC.** The Pi installs a release only if its manifest is
-  signed with your release key, it's newer than what's running, and the download matches
-  the size and SHA-256 in that signed manifest. A hacked GitHub account, a hostile Wi-Fi
-  network or a stolen dashboard password gets an attacker at most two things: installing
-  your newest release, or switching back one version.
+- **Releases are signed offline.** The Pi installs a release only if its manifest is signed
+  with the release key, it's newer than what's running, and the download matches the size
+  and SHA-256 in that signed manifest. A hacked GitHub account, a hostile Wi-Fi network or
+  a stolen dashboard password gets an attacker at most two things: installing the newest
+  real release, or switching back one version.
 - **The dashboard can only ask.** It runs without root and can't touch the installed
   program. Install leaves a one-word note; a separate root service picks it up, downloads
   and checks everything itself, keeps the old version, swaps, and swaps back if the
@@ -192,14 +198,14 @@ Making a release, on your PC (WSL works):
 bash release.sh keygen          # once, ever: makes your signing key
 # bump "version" in Cargo.toml, then:
 bash release.sh "what changed"  # builds dist/ and signs it
-gh release create ...           # it prints the exact command: four files go up
+gh release create ...           # it prints the exact command to upload the files
 ```
 
 The private key goes to `~/.config/gneh3/release-key.pk8`, readable only by you and never
 in the repo. **Back it up somewhere offline.** If you lose it, you make a new one, and every
 Pi needs one more `install.sh` to learn it. The public half is `src/release-key.pub`, built
-into every binary. Building your own fork? Run `keygen` first, so your Pis trust your
-releases instead of mine.
+into every binary. Building your own fork? Run `keygen` and point `repository` in
+`Cargo.toml` at your fork, then build. Your Pis then trust your releases instead of mine.
 
 Over SSH: `sudo gneh3 self-update` (`--check` to just look, `--rollback` to go back).
 
